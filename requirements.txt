@@ -1,0 +1,6 @@
+pandas
+numpy
+Levenshtein
+bert-score
+transformers
+torch
