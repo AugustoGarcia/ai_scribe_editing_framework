@@ -4,6 +4,7 @@ DATE = "encounter date"
 DRAFT = "ai generated section"
 FINAL = "clinician edited section"
 MATCH = "ai generated section exact string match with note"
+FINAL_MATCH = "clinician edited section exact string match with note"
 
 WCCC = "edited with CCC"
 WOCC = "edited without CCC"
@@ -18,6 +19,7 @@ UMLS_DIR = Path(__file__).resolve().parent / "UMLS"
 LAMBDA = 0.75
 RHO = 2.3
 WARMUP_WEEKS = 4
+MONITORING_START_WEEK = 9  # alarms are reported from this week on (8-week warm-up)
 MIN_POINTS = 12
 D2 = 1.128
 

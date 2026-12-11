@@ -1,4 +1,4 @@
-encounter date,ai generated section,clinician edited section,ai generated section exact string match with note
-9/22/2025,The patient presents with a 5-year history of hyperthyroidism,The patient presents with a 10-year history of hypothyroidism,FALSE
-9/22/2025,The patient presents with a history of constipation for the past eleven days.,"The patient presents today with mom, with a history of constipation for the past eleven days.",FALSE
-9/26/2025,The patient presents with random symptoms.,"The patient, with a history of supraventricular tachycardia, presents with chest pain.",FALSE
+encounter date,ai generated section,clinician edited section,ai generated section exact string match with note,clinician edited section exact string match with note
+9/22/2025,The patient presents with a 5-year history of hyperthyroidism,The patient presents with a 10-year history of hypothyroidism,FALSE,TRUE
+9/22/2025,The patient presents with a history of constipation for the past eleven days.,"The patient presents today with mom, with a history of constipation for the past eleven days.",FALSE,TRUE
+9/26/2025,The patient presents with random symptoms.,"The patient, with a history of supraventricular tachycardia, presents with chest pain.",FALSE,TRUE

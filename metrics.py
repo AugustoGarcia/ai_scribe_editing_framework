@@ -20,9 +20,11 @@ def clinical(draft, final):
 def alnum(s):
     return "".join(ch for ch in s if ch.isalnum())
 
-def profile(draft, final, match, ccc):
-    if match or (final and alnum(draft) == alnum(final)):
+def profile(draft, final, match, final_match, ccc):
+    # match: the AI-generated section was found in the final note
+    # final_match: the clinician-edited section was found in the final note
+    if match or (final_match and alnum(draft) == alnum(final)):
         return NOTED
-    if not final:
+    if not final or not final_match:
         return NOTUSED
     return WCCC if ccc >= 1 else WOCC

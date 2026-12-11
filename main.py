@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from config import DATE, DRAFT, FINAL, MATCH, PROFILES, WCCC, WOCC
+from config import DATE, DRAFT, FINAL, MATCH, FINAL_MATCH, PROFILES, WCCC, WOCC
 from metrics import lexical, semantic, clinical, profile
 from ewma import mcewma
 
@@ -12,12 +12,13 @@ out.mkdir(exist_ok=True)
 
 df = pd.read_csv(src, keep_default_na=False)
 df[MATCH] = df[MATCH].astype(str).str.upper().eq("TRUE")
+df[FINAL_MATCH] = df[FINAL_MATCH].astype(str).str.upper().eq("TRUE")
 df["week"] = pd.to_datetime(df[DATE]).dt.to_period("W-SUN").dt.start_time
 
-cand = (~df[MATCH]) & df[FINAL].ne("")
+cand = (~df[MATCH]) & df[FINAL_MATCH] & df[FINAL].ne("")
 df["clinical"] = np.nan
 df.loc[cand, "clinical"] = [clinical(a, b) for a, b in zip(df.loc[cand, DRAFT], df.loc[cand, FINAL])]
-df["profile"] = [profile(a, b, m, c) for a, b, m, c in zip(df[DRAFT], df[FINAL], df[MATCH], df["clinical"])]
+df["profile"] = [profile(a, b, m, f, c) for a, b, m, f, c in zip(df[DRAFT], df[FINAL], df[MATCH], df[FINAL_MATCH], df["clinical"])]
 
 edited = df["profile"].isin([WCCC, WOCC])
 df.loc[~edited, "clinical"] = np.nan

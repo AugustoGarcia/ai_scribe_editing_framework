@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from config import LAMBDA as L, RHO, WARMUP_WEEKS, MIN_POINTS, D2
+from config import LAMBDA as L, RHO, WARMUP_WEEKS, MONITORING_START_WEEK, MIN_POINTS, D2
 
 def mcewma(values):
     v = np.asarray(values, dtype=float)
@@ -22,7 +22,7 @@ def mcewma(values):
     for i in range(1, k):
         lo[i], hi[i] = fc[i] + (-lim - (1 - L) * w) / L, fc[i] + (lim - (1 - L) * w) / L
         w = L * e[i] + (1 - L) * w
-        sig[i] = i >= w0 and abs(w) > lim
+        sig[i] = i >= MONITORING_START_WEEK - 1 and abs(w) > lim
     out.loc[idx, ["forecast", "lcl", "ucl"]] = np.column_stack([fc, lo, hi])
     out.loc[idx, "signal"] = sig
     return out
